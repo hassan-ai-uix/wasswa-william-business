@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TechHub — Smartphones & Accessories</title>
+  <meta name="description" content="Modern, responsive e‑commerce website for smartphones, gadgets, and accessories." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0ea5e9; /* tech blue */
+      --blue-600:#0284c7;
+      --black:#0b1014;
+      --gray-900:#111827;
+      --gray-700:#374151;
+      --gray-500:#6b7280;
+      --gray-300:#d1d5db;
+      --gray-200:#e5e7eb;
+      --gray-100:#f3f4f6;
+      --white:#ffffff;
+      --radius:16px;
+      --shadow:0 10px 25px rgba(0,0,0,.08);
+      --shadow-sm:0 4px 10px rgba(0,0,0,.06);
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--gray-900); background:var(--white)}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    button{cursor:pointer; font:inherit}
+    .container{max-width:var(--max); margin-inline:auto; padding:0 16px}
+
+    /* NAV */
+    header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.85); backdrop-filter:saturate(1.1) blur(10px); border-bottom:1px solid var(--gray-200)}
+    .nav{display:flex; align-items:center; gap:16px; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+    .logo{width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg, var(--blue), #111); display:grid; place-items:center;}
+    .logo img{border-radius: 10px;}
+    .nav-links{margin-left:auto; display:flex; align-items:center; gap:12px}
+    .nav-links a{padding:8px 12px; border-radius:10px}
+    .nav-links a:hover{background:var(--gray-100)}
+    .search{flex:1; display:flex; align-items:center; gap:8px; background:var(--gray-100); border:1px solid var(--gray-200); padding:8px 10px; border-radius:12px}
+    .search input{border:none; outline:none; background:transparent; width:100%}
+    .cart-btn{position:relative; padding:8px 12px; border-radius:12px; border:1px solid var(--gray-200); background:#fff}
+    .cart-count{position:absolute; top:-6px; right:-6px; background:var(--blue); color:#fff; border-radius:999px; padding:2px 7px; font-size:12px; font-weight:700}
+
+    /* HERO */
+    .hero{display:grid; grid-template-columns:1.15fr .85fr; gap:20px; padding:28px 0}
+    .hero-card{position:relative; border-radius:20px; overflow:hidden; background:linear-gradient(120deg,#000,#0b2b3b); color:#fff; min-height:280px; box-shadow:var(--shadow)}
+    .hero-content{position:absolute; inset:0; display:grid; grid-template-rows:auto 1fr auto; padding:28px}
+    .hero h1{font-size:clamp(24px,4vw,44px); line-height:1.05; margin:0 0 8px}
+    .hero p{margin:0 0 16px; color:#c9e6f6}
+    .hero .cta{display:flex; gap:12px}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 16px; border-radius:12px; border:1px solid transparent; font-weight:700}
+    .btn.primary{background:var(--blue); color:#fff}
+    .btn.primary:hover{background:var(--blue-600)}
+    .btn.outline{background:#fff; color:#000; border-color:var(--gray-300)}
+    .hero-image{position:absolute; right:-5%; bottom:-5%; width:min(55%,520px); filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+
+    .deal-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .deal{border:1px solid var(--gray-200); border-radius:16px; padding:16px; background:#fff; display:flex; gap:14px; align-items:center; box-shadow:var(--shadow-sm)}
+    .deal img{width:72px; height:72px; object-fit:cover; border-radius:12px}
+    .deal b{display:block}
+    .deal .save{color:var(--blue); font-weight:800}
+
+    /* SECTION */
+    section{padding:28px 0}
+    .section-title{display:flex; align-items:end; justify-content:space-between; margin-bottom:14px}
+    .section-title h2{font-size:clamp(20px,3vw,28px); margin:0}
+    .muted{color:var(--gray-500)}
+
+    /* CATEGORIES */
+    .chips{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 18px}
+    .chip{border:1px solid var(--gray-300); padding:8px 12px; border-radius:999px; background:red;border: solid yellow;}
+    .chip.active,.chip:hover{border-color:var(--blue); color:var(--blue);}
+
+    /* PRODUCTS */
+    .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+    .card{border:1px solid var(--gray-200); border-radius:16px; overflow:hidden; background:#fff; box-shadow:var(--shadow-sm); display:flex; flex-direction:column}
+    .card .thumb{aspect-ratio:1/1; background:var(--gray-100); display:grid; place-items:center}
+    .card .thumb img{width:85%; height:85%; object-fit:contain}
+    .card .body{padding:12px 14px; display:grid; gap:6px}
+    .price{font-weight:800}
+    .row{display:flex; align-items:center; justify-content:space-between; gap:10px}
+
+    /* PRODUCT PAGE */
+    .product{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+    .gallery{border:1px solid var(--gray-200); border-radius:16px; padding:16px; display:grid; gap:10px}
+    .gallery .main{aspect-ratio:1/1; background:var(--gray-100); border-radius:12px; display:grid; place-items:center}
+    .thumbs{display:grid; grid-template-columns:repeat(5,1fr); gap:8px}
+    .thumbs img{width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:10px; border:2px solid transparent}
+    .thumbs img.active{border-color:var(--blue)}
+    .specs{display:grid; gap:8px; padding:12px; border:1px dashed var(--gray-300); border-radius:12px; background:var(--gray-100)}
+    .badge{display:inline-flex; align-items:center; gap:6px; background:#e0f2fe; color:#075985; padding:6px 10px; border-radius:999px; font-weight:700}
+
+    /* CART */
+    .cart{display:grid; grid-template-columns:2fr 1fr; gap:20px}
+    table{width:100%; border-collapse:collapse}
+    th,td{padding:12px; border-bottom:1px solid var(--gray-200); text-align:left}
+    .qty{display:inline-flex; border:1px solid var(--gray-300); border-radius:10px; overflow:hidden}
+    .qty button{padding:6px 10px; background:#fff; border:none}
+    .qty input{width:44px; border:none; text-align:center}
+    .summary{border:1px solid var(--gray-200); border-radius:16px; padding:16px; background:#fff; box-shadow:var(--shadow-sm); height:max-content}
+
+    /* FORMS */
+    form{display:grid; gap:12px}
+    label{font-weight:600}
+    input, select, textarea{padding:10px 12px; border:1px solid var(--gray-300); border-radius:10px; font:inherit}
+    input:focus, select:focus, textarea:focus{outline:2px solid var(--blue); border-color:transparent}
+
+    /* FOOTER */
+    footer{padding:30px 0; border-top:1px solid var(--gray-200); background:#fafafa; color:var(--gray-700)}
+
+    /* UTILS */
+    .hidden{display:none !important}
+    .pill{padding:6px 10px; border-radius:999px; background:var(--gray-100)}
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px){
+      .grid{grid-template-columns:repeat(3,1fr)}
+      .hero{grid-template-columns:1fr;}
+      .hero-image{position:static; width:100%; margin-top:10px}
+      .product{grid-template-columns:1fr}
+      .cart{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .nav{flex-wrap:wrap}
+      .search{order:3; width:100%}
+      .nav-links{order:2; width:100%; justify-content:space-between}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .deal-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body style="background-color: black;">
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main">
+      <a class="brand" href="#home" aria-label="TechHub Home">
+        <div class="logo"><img src="file_000000003a6861f78fc5e9a93b8f814a.png" alt=""></div>
+        <span>WILLAM WASSWA </span>
+      </a>
+      <div class="search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="searchInput" placeholder="Search products... (e.g. iPhone, earbuds)" />
+      </div>
+      <nav class="nav-links">
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button id="cartButton" class="cart-btn" aria-label="Open cart">
+          🛒 Cart <span class="cart-count" aria-live="polite" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container" tabindex="-1">
+    <!-- Dynamic content renders here by hash router -->
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between">
+        <div>
+          <b>TechHub</b> — Your trusted smartphone & accessories store.
+          <div class="muted">Secure checkout • Fast shipping • 24/7 support</div>
+        </div>
+        <div style="display:flex; gap:10px">
+          <span class="pill">Visa</span>
+          <span class="pill">Mastercard</span>
+          <span class="pill">MTN MoMo</span>
+          <span class="pill">Airtel Money</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  /* ---------------------- DATA ---------------------- */
+  const PRODUCTS = [
+    {
+      id: 'p1',
+      name: 'TechHub X Pro 5G',
+      category: 'Smartphones',
+      price: 899,
+      images: [
+        'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1511381939415-c1e22a3a1061?q=80&w=1200&auto=format&fit=crop',
+      ],
+      specs: ['6.7" OLED 120Hz', 'Triple 50MP camera', '5000mAh • 45W', '8GB RAM • 256GB'],
+      description: 'A flagship 5G smartphone with a stunning 120Hz OLED display, pro‑grade cameras, and all‑day battery life.',
+      featured: true,
+    },
+    {
+      id: 'p2',
+      name: 'AeroBuds Wireless Earphones',
+      category: 'Earphones',
+      price: 129,
+      images: [
+        'https://images.unsplash.com/photo-1585386959984-a4155223168f?q=80&w=1200&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1518440036602-15c2b27b3ccb?q=80&w=1200&auto=format&fit=crop',
+      ],
+      specs: ['ANC • Transparency', '30h total playback', 'BT 5.3 • Low latency'],
+      description: 'Premium wireless earbuds with active noise cancellation and crystal‑clear calls.',
+      featured: true,
+    },
+    {
+      id: 'p3',
+      name: 'PulseWatch S',
+      category: 'Smartwatches',
+      price: 249,
+      images: [
+        'https://images.unsplash.com/photo-1592841200221-a6893aecf1ad?q=80&w=1200&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1558123180-69b0a2aa1643?q=80&w=1200&auto=format&fit=crop',
+      ],
+      specs: ['AMOLED display', 'SpO₂ • ECG', 'GPS • 5ATM'],
+      description: 'Stay on top of your health with advanced sensors and a vibrant AMOLED screen.',
+      featured: true,
+    },
+    {
+      id: 'p4',
+      name: 'TurboCharge 65W USB‑C',
+      category: 'Chargers',
+      price: 39,
+      images: [
+        'https://images.unsplash.com/photo-1586473219010-2f76b927a1d5?q=80&w=1200&auto=format&fit=crop',
+      ],
+      specs: ['65W PD • GaN', 'Dual‑port', 'Compact foldable plug'],
+      description: 'Pocket‑sized GaN charger with blazing‑fast USB‑C Power Delivery.',
+    },
+    {
+      id: 'p5',
+      name: 'ClearShield Case (MagSafe)',
+      category: 'Cases',
+      price: 29,
+      images: [
+        'https://images.unsplash.com/photo-1575924002020-df50b088749c?q=80&w=1200&auto=format&fit=crop',
+      ],
+      specs: ['Anti‑yellowing', '12‑ft drop tested', 'Magnetic ring'],
+      description: 'Crystal‑clear protection that shows off your phone and snaps to magnetic accessories.',
+    },
+    {
+      id: 'p6',
+      name: 'hassan ibrahim',
+      category: 'Smartphones',
+      price: 1000000,
+      images: [
+        'https://images.unsplash.com/photo-1517566497505-fcb3462253b8?q=80&w=1200&auto=format&fit=crop',
+      ],
+      specs: ['6.1" OLED 90Hz', 'Dual 48MP camera', '4500mAh • 30W', '6GB RAM • 128GB'],
+      description: 'Slim, speedy, and smart — a great value 5G phone for everyday life.',
+    },
+    {
+      id: 'p7',
+      name: 'Silicone Comfort Buds',
+      category: 'Earphones',
+      price: 39,
+      images: [
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1200&auto=format&fit=crop',
+      ],
+      specs: ['Passive noise isolation', 'Inline mic', 'Tangle‑free cable'],
+      description: 'Affordable wired earphones with clean sound and all‑day comfort.',
+    },
+    {
+      id: 'p8',
+      name: 'ArmorGuard Rugged Case',
+      category: 'Cases',
+      price: 24,
+      images: [
+        'https://images.unsplash.com/photo-1624009414735-130b2e42b0ac?q=80&w=1200&auto=format&fit=crop',
+      ],
+      specs: ['Military‑grade drop protection', 'Raised edges', 'Grip texture'],
+      description: 'Heavy‑duty case built to survive the rough and tumble.',
+    },
+  ];
+
+  const CATEGORIES = ['All','Smartphones','Earphones','Smartwatches','Chargers','Cases'];
+
+  /* ---------------------- STATE ---------------------- */
+  const state = {
+    cart: JSON.parse(localStorage.getItem('cart')||'[]'),
+    reviews: JSON.parse(localStorage.getItem('reviews')||'{}'),
+    filter: { query:'', category:'All' }
+  };
+
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+
+  function saveCart(){ localStorage.setItem('cart', JSON.stringify(state.cart)); updateCartCount(); }
+  function updateCartCount(){ $('#cartCount').textContent = state.cart.reduce((a,i)=>a+i.qty,0); }
+
+  /* ---------------------- ROUTER ---------------------- */
+  const routes = {
+    '': renderHome,
+    '#home': renderHome,
+    '#shop': renderShop,
+    '#product': renderProduct,
+    '#cart': renderCart,
+    '#checkout': renderCheckout,
+    '#about': renderAbout,
+    '#contact': renderContact,
+  };
+
+  function navigate(hash){
+    if(!hash) hash='#home';
+    const [base, id] = hash.split('/');
+    const render = routes[base] || renderHome;
+    render(id);
+    document.getElementById('app').focus();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  window.addEventListener('hashchange', ()=> navigate(location.hash));
+  document.getElementById('cartButton').addEventListener('click', ()=>{ location.hash = '#cart'; });
+  document.getElementById('searchInput').addEventListener('input', (e)=>{
+    state.filter.query = e.target.value.toLowerCase();
+    if(location.hash.startsWith('#shop') || location.hash==='' || location.hash==='#home'){
+      navigate('#shop');
+    }
+  });
+
+  /* ---------------------- RENDERERS ---------------------- */
+  function renderHome(){
+    const featured = PRODUCTS.filter(p=>p.featured);
+    const USD_TO_UGX = 3800;
+    $('#app').innerHTML = `
+      <section class="hero">
+        <article class="hero-card">
+          <div class="hero-content">
+            <div class="badge">New Arrival • 5G</div>
+            <div>
+              <h1>Latest Smartphones, Bold Images, Seamless Checkout.</h1>
+              <p>Discover premium phones and accessories. Built with a modern, minimal design and mobile‑first experience.</p>
+              <div class="cta">
+                <a class="btn primary" href="#shop">Shop now</a>
+                <a class="btn outline" href="#about">Why TechHub?</a>
+              </div>
+            </div>
+          </div>
+          <img class="hero-image" alt="Shiny smartphone floating" src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1600&auto=format&fit=crop"/>
+        </article>
+        <div class="deal-grid">
+          ${featured.map(f=>`
+            <a class="deal" href="#product/${f.id}" aria-label="View ${f.name}">
+              <img src="${f.images[0]}" alt="${f.name}"/>
+              <div>
+                <b>${f.name}</b>
+                <div class="muted">From UGX ${(f.price * USD_TO_UGX).toLocaleString()}</div>
+                <div class="save">Featured deal</div>
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2>Featured Products</h2>
+          <a class="btn outline" href="#shop">Browse all →</a>
+        </div>
+        <div class="grid">
+          ${featured.map(cardTemplate).join('')}
+        </div>
+      </section>
+    `;
+    bindCardActions();
+  }
+
+  function renderShop(){
+    const list = PRODUCTS
+      .filter(p => state.filter.category==='All' || p.category===state.filter.category)
+      .filter(p => !state.filter.query || p.name.toLowerCase().includes(state.filter.query));
+
+    $('#app').innerHTML = `
+      <section>
+        <div class="section-title">
+          <h2>Shop</h2>
+          <div class="muted">${list.length} products</div>
+        </div>
+        <div class="chips" id="catChips" >
+          ${CATEGORIES.map(c=>`<button  class="chip ${state.filter.category===c?'active':''}" data-cat="${c}">${c}</button>`).join('')}
+        </div>
+        <div class="grid">
+          ${list.map(cardTemplate).join('')}
+        </div>
+      </section>
+    `;
+
+    $('#catChips').addEventListener('click', (e)=>{
+      const btn = e.target.closest('button.chip');
+      if(!btn) return;
+      state.filter.category = btn.dataset.cat;
+      renderShop();
+    });
+
+    bindCardActions();
+  }
+const USD_TO_UGX = 3800;
+  function cardTemplate(p){
+    const priceUGX = p.price * USD_TO_UGX;
+    return `
+      <article class="card">
+        <a class="thumb" href="#product/${p.id}">
+          <img src="${p.images[0]}" alt="${p.name}">
+        </a>
+        <div class="body">
+          <strong>${p.name}</strong>
+          <div class="row">
+            <span class="price">UGX ${priceUGX.toLocaleString()}</span>
+            
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function bindCardActions(){
+    $$('.add').forEach(btn=> btn.addEventListener('click', ()=> addToCart(btn.dataset.id)));
+  }
+
+  function renderProduct(id){
+    const p = PRODUCTS.find(x=>x.id===id) || PRODUCTS[0];
+    const rel = PRODUCTS.filter(x=>x.category===p.category && x.id!==p.id).slice(0,4);
+    const reviews = state.reviews[p.id] || [];
+
+    $('#app').innerHTML = `
+      <section class="product">
+        <div class="gallery">
+          <div class="main"><img id="mainImg" src="${p.images[0]}" alt="${p.name}"></div>
+          <div class="thumbs">
+            ${p.images.map((src,i)=>`<img data-i="${i}" class="${i===0?'active':''}" src="${src}" alt="${p.name} image ${i+1}">`).join('')}
+          </div>
+        </div>
+        <div>
+          <h2>${p.name}</h2>
+          <div class="row" style="margin:8px 0 14px">
+            <span class="badge">In stock</span>
+            <span class="price">$${p.price}</span>
+          </div>
+          <p>${p.description}</p>
+          <div class="specs">
+            ${p.specs.map(s=>`<div>• ${s}</div>`).join('')}
+          </div>
+          <div style="display:flex; gap:10px; margin-top:14px">
+            
+            <a class="btn outline" href="#checkout" onclick="addToCart('${p.id}')">Buy now</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title"><h2>Customer Reviews (${reviews.length})</h2></div>
+        <div id="reviews">
+          ${reviews.map(r=>reviewItem(r)).join('') || '<div class="muted">No reviews yet. Be the first!</div>'}
+        </div>
+        <form id="reviewForm" style="margin-top:12px">
+          <label for="rname">Your name</label>
+          <input id="rname" required placeholder="Jane Doe" />
+          <label for="rtext">Your review</label>
+          <textarea id="rtext" rows="3" required placeholder="Share your thoughts..."></textarea>
+          <button class="btn primary" type="submit">Submit review</button>
+        </form>
+      </section>
+
+      <section>
+        <div class="section-title"><h2>Related Products</h2></div>
+        <div class="grid">
+          ${rel.map(cardTemplate).join('')}
+        </div>
+      </section>
+    `;
+
+    $('.thumbs').addEventListener('click', (e)=>{
+      if(e.target.tagName!=='IMG') return;
+      const i = +e.target.dataset.i;
+      $('#mainImg').src = p.images[i];
+      $$('.thumbs img').forEach(img=>img.classList.remove('active'));
+      e.target.classList.add('active');
+    });
+
+    $('#reviewForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name=$('#rname').value.trim();
+      const text=$('#rtext').value.trim();
+      if(!name||!text) return;
+      const item={ name, text, date:new Date().toISOString() };
+      state.reviews[p.id] = [...(state.reviews[p.id]||[]), item];
+      localStorage.setItem('reviews', JSON.stringify(state.reviews));
+      $('#reviews').insertAdjacentHTML('beforeend', reviewItem(item));
+      e.target.reset();
+    });
+
+    bindCardActions();
+  }
+
+  function reviewItem(r){
+    const d = new Date(r.date).toLocaleDateString();
+    return `<div style="border:1px solid var(--gray-200); border-radius:12px; padding:12px; margin:8px 0; background:#fff; box-shadow:var(--shadow-sm)">
+      <b>${r.name}</b> <span class="muted">• ${d}</span>
+      <div>${r.text}</div>
+    </div>`
+  }
+
+  function renderCart(){
+    const items = state.cart.map(ci=>({ ...ci, product: PRODUCTS.find(p=>p.id===ci.id) }))
+    const subtotal = items.reduce((a,i)=> a + i.product.price * i.qty, 0);
+
+    $('#app').innerHTML = `
+      <section>
+        <div class="section-title"><h2>Your Cart</h2></div>
+        ${items.length===0 ? `
+          <div class="muted">Your cart is empty.</div>
+          <div style="margin-top:10px"><a class="btn primary" href="#shop">Continue shopping</a></div>
+        ` : `
+        <div class="cart">
+          <div>
+            <table aria-label="Shopping cart items">
+              <thead>
+                <tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr>
+              </thead>
+              <tbody>
+                ${items.map(i=>`
+                  <tr>
+                    <td><a href="#product/${i.product.id}">${i.product.name}</a></td>
+                    <td>$${i.product.price}</td>
+                    <td>
+                      <div class="qty">
+                        <button aria-label="Decrease" onclick="changeQty('${i.product.id}', -1)">−</button>
+                        <input value="${i.qty}" readonly aria-label="Quantity">
+                        <button aria-label="Increase" onclick="changeQty('${i.product.id}', 1)">+</button>
+                      </div>
+                    </td>
+                    <td>$${(i.product.price*i.qty).toFixed(2)}</td>
+                    
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <aside class="summary">
+            <h3>Order Summary</h3>
+            <div class="row"><span>Subtotal</span><b>$${subtotal.toFixed(2)}</b></div>
+            <div class="row"><span>Shipping</span><span class="muted">Calculated at checkout</span></div>
+            <hr/>
+            <div class="row"><span>Total</span><b>$${subtotal.toFixed(2)}</b></div>
+            <a class="btn primary" href="#checkout">Proceed to Checkout</a>
+            <a class="btn outline" href="#shop" style="margin-top:8px">Continue Shopping</a>
+          </aside>
+        </div>`}
+      </section>
+    `;
+  }
+
+  function renderCheckout(){
+    const items = state.cart.map(ci=>({ ...ci, product: PRODUCTS.find(p=>p.id===ci.id) }))
+    const total = items.reduce((a,i)=> a + i.product.price * i.qty, 0);
+
+    $('#app').innerHTML = `
+      <section>
+        <div class="section-title"><h2>Checkout</h2><div class="muted">Secure • Encrypted</div></div>
+        <div class="cart">
+          <form id="checkoutForm">
+            <h3>Contact</h3>
+            <label>Email</label>
+            <input type="email" required placeholder="you@example.com" />
+            <h3>Shipping</h3>
+            <label>Full name</label>
+            <input required placeholder="First Last" />
+            <label>Address</label>
+            <input required placeholder="Street, City" />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+              <div>
+                <label>Country</label>
+                <select required>
+                  <option value="">Select...</option>
+                  <option>Uganda</option>
+                  <option>Kenya</option>
+                  <option>Tanzania</option>
+                  <option>Rwanda</option>
+                </select>
+              </div>
+              <div>
+                <label>Phone</label>
+                <input required placeholder="07xx xxx xxx" />
+              </div>
+            </div>
+            <h3>Payment</h3>
+            <select required>
+              <option value="">Choose method...</option>
+              <option>Card (Visa/Mastercard)</option>
+              <option>Mobile Money (MTN/Airtel)</option>
+              <option>Cash on Delivery</option>
+            </select>
+            <button class="btn primary" type="submit">Pay $${total.toFixed(2)}</button>
+          </form>
+          <aside class="summary">
+            <h3>Order Summary</h3>
+            ${items.map(i=>`<div class="row"><span>${i.qty}× ${i.product.name}</span><b>$${(i.product.price*i.qty).toFixed(2)}</b></div>`).join('')}
+            <hr/>
+            <div class="row"><span>Total</span><b>$${total.toFixed(2)}</b></div>
+          </aside>
+        </div>
+      </section>
+    `;
+
+    $('#checkoutForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const orderId = Math.random().toString(36).slice(2,8).toUpperCase();
+      state.cart = []; saveCart();
+      $('#app').innerHTML = `
+        <section>
+          <div class="section-title"><h2>Thank you!</h2></div>
+          <p>Your order <b>#${orderId}</b> has been placed. A confirmation email will follow.</p>
+          <a class="btn primary" href="#shop">Back to Shop</a>
+        </section>
+      `;
+    });
+  }
+
+  function renderAbout(){
+    $('#app').innerHTML = `
+      <section>
+        <div class="section-title"><h2>About Us</h2></div>
+        <p><b>TechHub</b> is on a mission to make premium smartphones and accessories accessible across Africa. We hand‑pick reliable tech, offer honest pricing, and back it up with fast shipping and friendly support. Your trust is our top priority — from secure payments to hassle‑free returns.</p>
+        <div class="specs" style="margin-top:12px">
+          <div>• Secure checkout & PCI‑DSS compliant processing</div>
+          <div>• 100% genuine products with warranty</div>
+          <div>• Local support 24/7</div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderContact(){
+    $('#app').innerHTML = `
+      <section>
+        <div class="section-title"><h2>Contact Us</h2></div>
+        <div style="display:grid; grid-template-columns:1.2fr .8fr; gap:18px">
+          <form id="contactForm">
+            <label>Name</label>
+            <input required placeholder="Your name" />
+            <label>Email</label>
+            <input type="email" required placeholder="you@example.com" />
+            <label>Message</label>
+            <textarea rows="4" required placeholder="How can we help?"></textarea>
+            <button class="btn primary" type="submit">Send</button>
+          </form>
+          <div>
+            <h3>Reach us</h3>
+            <p>📞 +256744691711<br/>✉️ support@techhub.store</p>
+            <div style="border-radius:16px; overflow:hidden; border:1px solid var(--gray-200); box-shadow:var(--shadow-sm)">
+              <iframe title="Location map" width="100%" height="260" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Kampala%20Uganda&output=embed"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    $('#contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('Thanks for reaching out! We will get back to you shortly.');
+      e.target.reset();
+    });
+  }
+
+  /* ---------------------- CART LOGIC ---------------------- */
+  function addToCart(id){
+    const item = state.cart.find(i=>i.id===id);
+    if(item) item.qty += 1; else state.cart.push({id, qty:1});
+    saveCart();
+    // micro feedback
+    const btn=[...document.querySelectorAll(`[data-id="${id}"]`)].at(0);
+    if(btn){
+      btn.textContent='Added ✓';
+      setTimeout(()=>btn.textContent='Add to Cart', 1000);
+    }
+  }
+  function removeFromCart(id){
+    state.cart = state.cart.filter(i=>i.id!==id); saveCart(); renderCart();
+  }
+  function changeQty(id, delta){
+    const it = state.cart.find(i=>i.id===id); if(!it) return;
+    it.qty = Math.max(1, it.qty + delta); saveCart(); renderCart();
+  }
+
+  /* ---------------------- INIT ---------------------- */
+  updateCartCount();
+  navigate(location.hash);
+  </script>
+</body>
+</html>
